@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IDLE GAME</title>
+    <link rel="stylesheet" href="./style4.css" />
+</head>
+
+<body>
+    <!-- หน้าเริ่มเกม -->
+    <div class="start-game-container" id="start-screen">
+        <div class="start-game">
+            <h1>เกม : สวนไอดอลของฉัน 🌿</h1>
+            <button id="start-btn" class="main-btn" type="button">เริ่มเกม</button>
+        </div>
+    </div>
+
+    <!-- หน้าเกม (ซ่อนไว้ก่อน) -->
+    <div class="in-game-container is-hidden" id="game-screen">
+        <div class="game-name">
+            <h1>สวนไอดอลของฉัน 🌿</h1>
+            <div class="time-system">
+                <p>เวลาในฟาร์ม: <span id="current-time">00:00:00</span></p>
+                <div id="event-status" class="status-normal">สภาพอากาศ: ปกติ</div>
+                <div class="stats">
+                    <p>ผลผลิต: <span id="yield">0</span> จำนวน</p>
+                    <p>ระดับสวน: <span id="garden-level">เริ่มต้น</span></p>
+                    <p>โบนัสผลผลิต: <span id="multiplier">x1</span></p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="./script4.js"></script>
+</body>
+
+</html>

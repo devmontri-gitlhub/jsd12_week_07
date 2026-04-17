@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon Random</title>
+    <script defer src="fetch_pokemon.js"></script>
+
+    <style>
+        #form-pokemon {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        /* จัดเรียงซ้ายไปขวา */
+        #container-pokemon {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            align-items: flex-start;
+            justify-content: center;
+
+            /* ถ้าหน้าจอแคบให้ขึ้นบรรทัดใหม่ */
+            flex-wrap: wrap;
+        }
+
+        .pokemon-card {
+            display: none;
+            width: 160px;
+            height: 240px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+
+        }
+
+        .pokemon-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="form-pokemon">
+        <input type="text" id="pokename" placeholder="Enter Pokemon name" />
+        <button id="findPoke">Find Pokemon</button>
+        <button id="clear">Clear Pokemon</button>
+    </div>
+
+    <div id="container-pokemon">
+        <div class="pokemon-card">
+            <div class="pokemon-id"></div>
+            <div class="pokemon-name"></div>
+            <div class="pokemon-image"></div>
+        </div>
+
+        <div class="pokemon-card">
+            <div class="pokemon-id"></div>
+            <div class="pokemon-name"></div>
+            <div class="pokemon-image"></div>
+        </div>
+
+        <div class="pokemon-card">
+            <div class="pokemon-id"></div>
+            <div class="pokemon-name"></div>
+            <div class="pokemon-image"></div>
+        </div>
+
+        <div class="pokemon-card">
+            <div class="pokemon-id"></div>
+            <div class="pokemon-name"></div>
+            <div class="pokemon-image"></div>
+        </div>
+
+        <!-- ใบที่ 5 -->
+        <div class="pokemon-card">
+            <div class="pokemon-id"></div>
+            <div class="pokemon-name"></div>
+            <div class="pokemon-image"></div>
+        </div>
+    </div>
+</body>
+
+</html>

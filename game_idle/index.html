@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Idol Clicker Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>Idol Clicker 🌟</h1>
+
+        <div class="stats">
+            <p>ทองทั้งหมด: <span id="gold-count">0</span> 💰</p>
+            <p>ทองต่อวินาที (พลังการคลิก): <span id="cps-count">1</span></p>
+            <p>ทองต่อวินาที (Auto): <span id="gps-count">0</span></p>
+        </div>
+
+        <button id="click-btn">คลิกเพื่อรับทอง!</button>
+
+
+        <div class="shop">
+            <h3>ร้านค้าอัปเกรด</h3>
+            <div class="upgrade-item">
+                <p>เพิ่มพลังการคลิก (+1 ต่อคลิก)</p>
+                <button id="buy-click-upgrade">ซื้อ (ราคา: <span id="click-price">10</span>)</button>
+            </div>
+
+            <div class="upgrade-item">
+                <p>จ้างผู้ช่วย (Auto Click +1/วินาที)</p>
+                <button id="buy-auto-upgrade">ซื้อ (ราคา: <span id="auto-price">10</span>)</button>
+                <br>
+                <br>
+                <button id="btn-toggle" disabled onclick="toggleAutoClicker()">ต้องซื้อผู้ช่วยก่อน ถึง Auto Clicker
+                    จะทำงานได้</button>
+                <hr>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

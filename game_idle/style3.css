@@ -1,0 +1,181 @@
+/* การตั้งค่าพื้นฐาน */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Kanit', 'Tahoma', sans-serif;
+    background: linear-gradient(135deg, #e0f2f1 0%, #f1f8e9 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #2e7d32;
+}
+
+/* กล่องเกมหลัก */
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 380px;
+    text-align: center;
+    border: 4px solid #a5d6a7;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #1b5e20;
+}
+
+/* ระบบเวลาและการทดสอบ */
+.time-system {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 1px inset #eee;
+}
+
+#current-time {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.debug-panel {
+    margin-top: 10px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+select, input[type="time"] {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 12px;
+}
+
+/* สถานะอีเวนต์ */
+#event-status {
+    margin: 10px 0;
+    font-size: 0.9em;
+    padding: 5px;
+    border-radius: 20px;
+}
+
+.status-normal {
+    background: #e8f5e9;
+    color: #4caf50;
+}
+
+.status-event {
+    background: #fff3e0;
+    color: #ef6c00;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+/* ส่วนแสดงผลต้นไม้ */
+.garden-display {
+    background: #fff;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    margin: 20px 0;
+    border-radius: 50%;
+    width: 150px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+    border: 5px solid #c8e6c9;
+}
+
+/* ปุ่มหลัก */
+.main-btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #388e3c;
+    margin-bottom: 10px;
+}
+
+.main-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.main-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* สถิติ */
+.stats {
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.stats p {
+    background: #f1f8e9;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* ร้านค้า */
+.shop {
+    border-top: 2px dashed #a5d6a7;
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.shop h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.shop-btn {
+    background: #81c784;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.shop-btn:hover:not(:disabled) {
+    background: #66bb6a;
+}
+
+.shop-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}

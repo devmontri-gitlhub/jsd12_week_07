@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gold Miner</title>
+    <link rel="stylesheet" href="style2.css" />
+</head>
+
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand__logo">⛏️</div>
+                <div class="brand__text">
+                    <div class="brand__title">Gold Miner</div>
+                    <div class="brand__subtitle">ขุดทองให้รวย</div>
+                </div>
+            </div>
+
+            <div class="hud">
+                <div class="hud__item">
+                    <div class="hud__label">ทอง</div>
+                    <div class="hud__value hud__value--gold">
+                        <span id="gold-count">0</span>
+                        <span class="hud__coin1" aria-hidden="true">💰</span>
+                    </div>
+                </div>
+
+                <div class="hud__item">
+                    <div class="hud__label">ต่อคลิก</div>
+                    <div class="hud__value">
+                        <span id="cps-count">1</span>
+                        <span class="hud__coin" aria-hidden="true">ทอง : 1 🖱️</span>
+                    </div>
+                </div>
+
+                <div class="hud__item">
+                    <div class="hud__label">Auto/วินาที</div>
+                    <div class="hud__value">
+                        <span id="gps-count">0</span>
+                        <span class="hud__coin" aria-hidden="true">ทอง : 1s🤖</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="mine">
+                <div class="mine__card" id="mine-card">
+                    <div class="mine__scene" id="mine-scene">
+                        <div class="miner" aria-hidden="true">
+                            <div class="miner__head"></div>
+                            <div class="miner__body"></div>
+                            <div class="miner__arm miner__arm--back"></div>
+                            <div class="miner__arm miner__arm--front"></div>
+                            <div class="miner__pickaxe"></div>
+                            <div class="miner__leg miner__leg--left"></div>
+                            <div class="miner__leg miner__leg--right"></div>
+                        </div>
+
+                        <div class="coin-layer" id="coin-layer" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="mine__title">เหมืองทอง</div>
+                    <div class="mine__desc">คลิกเพื่อขุดทอง แล้วอัปเกรดให้เร็วขึ้น</div>
+
+                    <button id="click-btn" class="mine__button" aria-label="ขุดทอง">
+                        <span class="mine__buttonIcon">⛏️</span>
+                        <span class="mine__buttonText">ขุดทอง</span>
+                    </button>
+
+                    <div class="mine__hint">
+                        ซื้อ “ผู้ช่วย” เพื่อเปิดใช้งาน Auto Clicker
+                    </div>
+                </div>
+            </section>
+
+            <aside class="shop">
+                <div class="shop__header">
+                    <h2 class="shop__title">ร้านค้าอัปเกรด</h2>
+                    <p class="shop__subtitle">ยิ่งอัปเกรด ยิ่งขุดไว</p>
+                </div>
+
+                <div class="shop__list">
+                    <div class="item">
+                        <div class="item__info">
+                            <div class="item__name">เพิ่มพลังการคลิก</div>
+                            <div class="item__desc">+1 ต่อคลิก</div>
+                        </div>
+                        <button id="buy-click-upgrade" class="item__btn">
+                            ซื้อ <span class="item__price">(<span id="click-price">10</span>)</span>
+                        </button>
+                    </div>
+
+                    <div class="item">
+                        <div class="item__info">
+                            <div class="item__name">จ้างผู้ช่วย</div>
+                            <div class="item__desc">Auto +1/วินาที</div>
+                        </div>
+                        <button id="buy-auto-upgrade" class="item__btn">
+                            ซื้อ <span class="item__price">(<span id="auto-price">10</span>)</span>
+                        </button>
+                    </div>
+
+                    <div class="item item--toggle">
+                        <div class="item__info">
+                            <div class="item__name">Auto Clicker</div>
+                            <div class="item__desc">เริ่ม/หยุดการขุดอัตโนมัติ</div>
+                        </div>
+                        <button id="btn-toggle" class="item__btn item__btn--toggle" disabled
+                            onclick="toggleAutoClicker()">
+                            ต้องจ้างผู้ช่วยก่อน ถึง Auto Clicker จะทำงานได้
+                        </button>
+                    </div>
+                </div>
+
+                <!-- วางไว้ใน <aside class="shop"> ... ก่อนปิด </aside> -->
+                <!-- วางไว้ใน <aside class="shop"> ... ก่อนปิด </aside> -->
+                <div class="shop__footer">
+                    <button id="btn-reset" class="item__btn item__btn--reset" type="button">
+                        เริ่มเกมใหม่
+                    </button>
+
+                    <div class="tip">
+                        เคล็ดลับ: อัป “ต่อคลิก” ช่วงแรก แล้วค่อยเร่ง “Auto”
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+
+    <!-- Confirm Reset Modal -->
+    <div id="reset-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal__backdrop"></div>
+
+        <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+            <h3 id="reset-title" class="modal__title">ยืนยันเริ่มเกมใหม่?</h3>
+            <p class="modal__desc">ถ้าเริ่มใหม่ ข้อมูลทองและอัปเกรดทั้งหมดจะถูกรีเซ็ต</p>
+
+            <div class="modal__actions">
+                <button id="btn-reset-cancel" class="modal__btn modal__btn--ghost" type="button">
+                    เล่นเกมต่อ
+                </button>
+                <button id="btn-reset-confirm" class="modal__btn modal__btn--danger" type="button">
+                    เริ่มเกมใหม่
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+
+</html>

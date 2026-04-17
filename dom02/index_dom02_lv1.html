@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="number">0</h1>
+    <input type="number" id="num_click" placeholder="Enter Click Number" />
+    <button id="f_click" onclick="myFunction()">Click me</button>
+
+    <p id="status"></p>
+
+    <script>
+        function myFunction() {
+            const d = document;
+            const numberTag = d.getElementById("number");
+            const inputTag = d.getElementById("num_click");
+            const statusTag = d.getElementById("status");
+            const clickBtn = d.getElementById("f_click");
+
+            const targetNum = Number(inputTag.value);
+
+            if (!Number.isInteger(targetNum) || targetNum <= 0) {
+                statusTag.innerText = "กรุณาใส่จำนวนคลิกเป็นเลขจำนวนเต็มบวกที่มากกว่า 0";
+                return;
+            }
+
+            // กันการกดเริ่มซ้ำระหว่างกำลัง auto
+            if (clickBtn.dataset.running === "1") return;
+            clickBtn.dataset.running = "1";
+            clickBtn.disabled = true;
+
+            // เริ่มนับใหม่ทุกครั้งที่กดเริ่ม
+            let count = 0;
+            numberTag.textContent = "0";
+            statusTag.textContent = "";
+
+            const timerId = setInterval(() => {
+                count += 1;
+                numberTag.textContent = String(count);
+
+                const remaining = targetNum - count;
+
+                if (remaining > 0) {
+                    statusTag.textContent = `Click ครั้งที่ ${count}  นับ ${count} เหลือ ${remaining} ครั้งที่ต้องกด`;
+                } else {
+                    statusTag.textContent =
+                        `Click ครั้งที่ ${count}  นับ ${count} เหลือ 0 ครั้งที่ต้องกด\nภาระกิจ : Success!+`;
+
+                    clearInterval(timerId);
+
+                    // จบแล้วให้กลับมากดเริ่มใหม่ได้
+                    clickBtn.dataset.running = "0";
+                    clickBtn.disabled = false;
+                }
+            }, 300); // ปรับความเร็ว auto ได้ (ms)
+        }
+    </script>
+</body>
+
+</html>

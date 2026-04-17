@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>สวนไอดอลของฉัน 🌿</h1>
+
+        <div class="time-system">
+            <p>เวลาในฟาร์ม: <span id="current-time">00:00:00</span></p>
+            <div id="event-status" class="status-normal">สภาพอากาศ: ปกติ</div>
+
+            <div class="debug-panel">
+                <select id="time-mode" onchange="toggleTimeMode()">
+                    <option value="api">เวลาจริง</option>
+                    <option value="manual">ทดสอบระบบ (ตั้งเวลาเอง)</option>
+                </select>
+                <input type="time" id="manual-time-input" disabled>
+            </div>
+        </div>
+
+        <div class="stats">
+            <p>เงินทุน: <span id="gold">0</span> ฿</p>
+            <p>ระดับสวน: <span id="garden-level">เริ่มต้น</span></p>
+            <p>โบนัสผลผลิต: <span id="multiplier">x1</span></p>
+        </div>
+
+        <div class="garden-display">
+            <div id="plant-avatar">🌱</div>
+        </div>
+
+        <button id="click-btn" class="main-btn">รดน้ำต้นไม้ 💧</button>
+
+        <div class="shop">
+            <h3>ร้านค้าเกษตร</h3>
+            <button id="buy-auto-click" class="shop-btn">ติดตั้งสปริงเกอร์ (ราคา 50)</button>
+        </div>
+    </div>
+
+    <script src="script3.js"></script>
+</body>
+
+</html>
